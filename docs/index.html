@@ -24,8 +24,8 @@ for(let i=0;i<3;i++){const x=425+Math.sin(t*(.25+i*.09)+i*2)*380,y=130+i*55+Math
 g.fillStyle='#d9a6ff';g.beginPath();g.arc(x,y,17,Math.PI,0);g.fill();g.strokeStyle='#e9c8ff';g.lineWidth=2;for(let k=-1;k<2;k++){g.beginPath();g.moveTo(x+k*9,y);g.quadraticCurveTo(x+k*9+Math.sin(t*4+k)*7,y+10,x+k*9,y+21);g.stroke()}
 if(hit<t-1&&Math.hypot(f.x-x,f.y-y)<22+10*f.s){hit=t+1.5;f.s=1;score=Math.max(0,score-5)}}
 g.save();g.translate(f.x,f.y);g.scale(f.dir*f.s,f.s);g.globalAlpha=hit>t?.5:1;
-g.fillStyle='#f2643d';g.beginPath();g.moveTo(-18,0);g.lineTo(-36,-13-Math.sin(t*12)*3);g.lineTo(-36,13+Math.sin(t*12)*3);g.fill();
-g.fillStyle='#ff9f43';g.beginPath();g.ellipse(0,0,23,15,0,0,7);g.fill();dot(12,-4,5.5,'#fff');dot(13.5,-4,3,'#102a2a');g.restore();
+const S=["......ddd.....","d....ddddd....","dd..cwccwcc...","ddd.cwccwcccc.",".ddccwccwcckwc","ddd.cwccwcccc.","dd..cwccwcc...","d.....ddd....."];S.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!='.'){g.fillStyle={c:'#ff9f43',d:'#f2643d',w:'#fff',k:'#102a2a'}[ch];g.fillRect((i-7)*3,(j-4)*3,3,3)}}));
+g.restore();
 document.getElementById('s').textContent=blades.length?`Eaten: ${score} · Left: ${blades.length}`:`Reef cleared in ${Math.round(t)} s`;
 if(!blades.length)t-=1/60;
 requestAnimationFrame(loop)}

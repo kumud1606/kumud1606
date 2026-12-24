@@ -71,10 +71,10 @@ def blades():
             if not days.get((w,d),0):o.append(f'<circle cx="{(d-3)*2}" cy="{3+(d*5+w)%9}" r="1.6" fill="#8f7a55"/>')
         o.append('</g>')
     return ''.join(o)
-def cartoon(c,c2):
-    return (f'<g><g class="tail"><path d="M-18 0L-36 -14Q-30 0 -36 14Z" fill="{c2}"/></g><path d="M-8 -12Q2 -28 12 -12Z" fill="{c2}"/>'
-    f'<ellipse rx="23" ry="15" fill="{c}"/><path d="M-4 -14Q4 0 -4 14M-13 -12Q-7 0 -13 12" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>'
-    f'<path d="M-2 4Q-8 16 8 10Z" fill="{c2}"/><circle cx="12" cy="-4" r="5.5" fill="#fff"/><circle cx="13.5" cy="-4" r="3" fill="#102a2a"/><circle cx="14.5" cy="-5" r="1" fill="#fff"/><path d="M15 6q4 3 7 0" stroke="#102a2a" fill="none"/></g>')
+SPR=["......ddd.....","d....ddddd....","dd..cwccwcc...","ddd.cwccwcccc.",".ddccwccwcckwc","ddd.cwccwcccc.","dd..cwccwcc...","d.....ddd....."]
+def cartoon(c,c2,s=3):
+    pal={"c":c,"d":c2,"w":"#fff","k":"#102a2a"}
+    return '<g shape-rendering="crispEdges">'+"".join(f'<rect x="{(i-7)*s}" y="{(j-4)*s}" width="{s}" height="{s}" fill="{pal[ch]}"/>' for j,r in enumerate(SPR) for i,ch in enumerate(r) if ch!=".")+'</g>'
 def jelly():
     return '<g opacity=".9"><path d="M-18 4Q-18-20 0-20T18 4Q9 10 0 4T-18 4Z" fill="#d9a6ff"/><path d="M-11 6q-6 9 0 18M0 6q6 10 0 21M11 6q-6 9 0 18" stroke="#e9c8ff" stroke-width="2" fill="none"/><circle cx="-6" cy="-7" r="2.5" fill="#2b1a40"/><circle cx="6" cy="-7" r="2.5" fill="#2b1a40"/></g>'
 def build():
@@ -84,11 +84,12 @@ def build():
 .eat{{animation:eat {T}s linear infinite}}@keyframes eat{{0%{{transform:scaleY(1)}}1.5%,35%{{transform:scaleY(.25)}}60%,100%{{transform:scaleY(1)}}}}
 .tail{{transform-origin:-18px 0;animation:tl .5s ease-in-out infinite alternate}}@keyframes tl{{from{{transform:scaleY(.75)}}to{{transform:scaleY(1.1)}}}}
 .b{{animation:up 7s linear infinite}}@keyframes up{{from{{transform:translateY(0);opacity:.8}}to{{transform:translateY(-280px);opacity:0}}}}'''
-    o=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Consolas,Menlo,monospace"><style>{css}</style><defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#127c78"/><stop offset="1" stop-color="#06303b"/></linearGradient></defs>',
+    o=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Consolas,Menlo,monospace"><style>{css}</style><defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d5c75"/><stop offset="1" stop-color="#06303b"/></linearGradient></defs>',
     f'<rect width="{W}" height="{H}" rx="14" fill="url(#w)"/><path d="M90 0L200 0L130 270L40 270ZM420 0L480 0L400 270L320 270ZM700 0L790 0L760 270L660 270Z" fill="#bfffe0" opacity=".07"/>',
     f'<path d="M0 280Q200 266 420 281T850 276V306Q850 320 836 320H14Q0 320 0 306Z" fill="#d9bd82"/>']
     for i in range(16):
         o.append(f'<circle class="b" style="animation-delay:-{i*1.3%7:.1f}s" cx="{30+i*53}" cy="285" r="{2+i%4}" fill="none" stroke="#d5fff4" stroke-width="1.2"/>')
+    o.append("".join(f'<rect x="{12+i*14}" y="{284-12-i*37%30}" width="5" height="{12+i*37%30}" fill="#1f7a6b" opacity=".55"/>' for i in range(60)))
     o.append(blades())
     o.append(f'<g transform="translate({bx:.1f},200)"><circle r="12" fill="#fff6b0" opacity=".3"><animate attributeName="r" values="9;17;9" dur="1.6s" repeatCount="indefinite"/></circle><circle r="6" fill="#fffbe6"/><animate attributeName="opacity" values="1;0;1" keyTimes="0;{p/100:.3f};.9" calcMode="discrete" dur="{T}s" repeatCount="indefinite"/></g>')
     def path(pts,dur,beg):
@@ -103,11 +104,11 @@ def build():
     o.append('<g>'+path(["910,95","430,130","-60,90"],22,-6)+f'<g transform="scale(-.9,.9)">{fish("#ff6fae","#c94f9b")}</g></g>')
     o.append('<g>'+path(["-60,150","400,110","910,160"],29,-17)+f'<g transform="scale(.7)">{fish("#ffe066","#f4b400")}</g></g>')
     o.append('<g>'+path(["690,90","730,55","690,90"],9,0)+f'<g>{jelly()}<animateTransform attributeName="transform" type="translate" values="0,0;90,-45;0,0;0,0" keyTimes="0;.12;.3;1" begin="{tp:.2f}s" dur="{T}s" repeatCount="indefinite"/></g></g>')
-    o.append(f'<text x="18" y="28" font-size="15" fill="#eafff6">kumud’s reef</text></svg>')
+    o.append(f'<text x="18" y="28" font-size="15" fill="#eafff6">FINAL LEVEL · CONTRIBUTION REEF</text></svg>')
     return ''.join(o)
 
 def dress_reef(svg):
-    svg=svg.replace('#127c78','#2fc4b2').replace('<stop offset="1" stop-color="#06303b"/>','<stop offset=".45" stop-color="#0c7489"/><stop offset="1" stop-color="#04263f"/>')
+    svg=svg.replace('#0d5c75','#0d5c75').replace('<stop offset="1" stop-color="#06303b"/>','<stop offset=".45" stop-color="#0a3a5c"/><stop offset="1" stop-color="#07283f"/>')
     def wave(y,a,op,dur):
         d=f'M-170 0V{y}'+''.join(f'q42.5 {-a if i%2==0 else a} 85 0' for i in range(14))+'V0Z'
         return f'<path d="{d}" fill="#d9fff6" opacity="{op}"><animateTransform attributeName="transform" type="translate" values="0 0;170 0" dur="{dur}s" repeatCount="indefinite"/></path>'
@@ -133,7 +134,7 @@ def dress_reef(svg):
     for i,(a,n) in enumerate(steps):
         z=steps[i+1][0] if i+1<len(steps) else 1
         k,v=("0;%.3f;1"%z,"1;0;0") if i==0 else (("0;%.3f"%a,"0;1") if z==1 else ("0;%.3f;%.3f;1"%(a,z),"0;1;0;0"))
-        front+=f'<text x="832" y="44" text-anchor="end" font-size="13" fill="#eafff6" opacity="0">contributions eaten: {n}<animate attributeName="opacity" calcMode="discrete" keyTimes="{k}" values="{v}" dur="{T}s" repeatCount="indefinite"/></text>'
+        front+=f'<text x="832" y="44" text-anchor="end" font-size="13" fill="#eafff6" opacity="0">SCORE {n}<animate attributeName="opacity" calcMode="discrete" keyTimes="{k}" values="{v}" dur="{T}s" repeatCount="indefinite"/></text>'
     svg=svg.replace('<path d="M90 0L',back+'<path d="M90 0L',1)
     return svg.replace('<circle class="b"',front+'<circle class="b"',1)
 
