@@ -10,12 +10,13 @@ Usage:
 """
 
 import argparse
+from sea import dress
 
 BG = "#0d1117"
-BORDER = "#21262d"
-GREEN = "#39ff88"
+BORDER = "#2fc4b2"
+GREEN = "#9fffe0"
 WHITE = "#e6edf3"
-DIM = "#7d8590"
+DIM = "#a9d6d3"
 
 NAME = "Kumud Mishra"
 ROLE = "CSE Undergrad (4th Year)"
@@ -95,7 +96,7 @@ def main():
     parser.add_argument("--output", default="info-card.svg")
     args = parser.parse_args()
 
-    svg = build_svg()
+    svg = dress(build_svg())
     with open(args.output, "w", encoding="utf-8") as f:
         f.write(svg)
     print(f"Wrote {args.output}")

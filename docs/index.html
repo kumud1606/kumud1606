@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kumud’s reef</title>
+<style>body{margin:0;background:#04263f;color:#eafff6;font:15px Consolas,monospace;text-align:center}canvas{width:100%;max-width:850px;touch-action:none;border-radius:14px}button{font:inherit;padding:6px 16px}</style>
+<h1>Kumud’s reef</h1><p id="s"></p><canvas id="c" width="850" height="420"></canvas>
+<p>Move with mouse, finger or arrow keys. Eat the grass, grab the pearl, dodge the jellyfish.</p><button onclick="start()">Play again</button>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d'),C=['#2ec4b6','#5ddc7a','#b5e655','#ff8c69'];
+let data,blades,f,t,pearl,score,hit,keys={};
+function start(){blades=[];data.forEach((wk,w)=>wk.forEach((l,d)=>l&&blades.push({x:20+w*810/data.length+d*2,h:30+l*22+d*3,c:C[l-1]})));
+f={x:80,y:150,tx:80,ty:150,s:1,dir:1};pearl={x:100+Math.random()*650,y:120,on:true};score=0;hit=0;t=0}
+function point(e){const r=c.getBoundingClientRect();f.tx=(e.clientX-r.left)*850/r.width;f.ty=(e.clientY-r.top)*420/r.height}
+c.onpointermove=c.onpointerdown=point;
+onkeydown=e=>{if(e.key.startsWith('Arrow')){keys[e.key]=1;e.preventDefault()}};onkeyup=e=>delete keys[e.key];
+function dot(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function loop(){t+=1/60;
+f.tx=Math.max(0,Math.min(850,f.tx+((keys.ArrowRight||0)-(keys.ArrowLeft||0))*5));f.ty=Math.max(0,Math.min(400,f.ty+((keys.ArrowDown||0)-(keys.ArrowUp||0))*5));
+const dx=f.tx-f.x,sp=hit>t?.02:.07;f.x+=dx*sp;f.y+=(f.ty-f.y)*sp;if(Math.abs(dx)>2)f.dir=Math.sign(dx);
+const bg=g.createLinearGradient(0,0,0,420);bg.addColorStop(0,'#2fc4b2');bg.addColorStop(1,'#04263f');g.fillStyle=bg;g.fillRect(0,0,850,420);
+g.fillStyle='#d9bd82';g.fillRect(0,390,850,30);
+for(let i=0;i<14;i++)dot(30+i*62,420-(t*40+i*57)%420,2+i%3,'#d5fff455');
+blades=blades.filter(b=>{const eat=Math.abs(f.x+f.dir*18*f.s-b.x)<12*f.s&&f.y+15*f.s>390-b.h;if(eat)score++;return !eat});
+g.lineWidth=3;g.lineCap='round';for(const b of blades){g.strokeStyle=b.c;g.beginPath();g.moveTo(b.x,390);g.quadraticCurveTo(b.x,390-b.h/2,b.x+Math.sin(t*2+b.x/30)*7,390-b.h);g.stroke()}
+if(pearl.on){dot(pearl.x,pearl.y,13+Math.sin(t*6)*3,'#fff6b055');dot(pearl.x,pearl.y,6,'#fffbe6');if(Math.hypot(f.x-pearl.x,f.y-pearl.y)<28){pearl.on=false;f.s=1.7}}
+for(let i=0;i<3;i++){const x=425+Math.sin(t*(.25+i*.09)+i*2)*380,y=130+i*55+Math.sin(t*1.3+i)*45;
+g.fillStyle='#d9a6ff';g.beginPath();g.arc(x,y,17,Math.PI,0);g.fill();g.strokeStyle='#e9c8ff';g.lineWidth=2;for(let k=-1;k<2;k++){g.beginPath();g.moveTo(x+k*9,y);g.quadraticCurveTo(x+k*9+Math.sin(t*4+k)*7,y+10,x+k*9,y+21);g.stroke()}
+if(hit<t-1&&Math.hypot(f.x-x,f.y-y)<22+10*f.s){hit=t+1.5;f.s=1;score=Math.max(0,score-5)}}
+g.save();g.translate(f.x,f.y);g.scale(f.dir*f.s,f.s);g.globalAlpha=hit>t?.5:1;
+g.fillStyle='#f2643d';g.beginPath();g.moveTo(-18,0);g.lineTo(-36,-13-Math.sin(t*12)*3);g.lineTo(-36,13+Math.sin(t*12)*3);g.fill();
+g.fillStyle='#ff9f43';g.beginPath();g.ellipse(0,0,23,15,0,0,7);g.fill();dot(12,-4,5.5,'#fff');dot(13.5,-4,3,'#102a2a');g.restore();
+document.getElementById('s').textContent=blades.length?`Eaten: ${score} · Left: ${blades.length}`:`Reef cleared in ${Math.round(t)} s`;
+if(!blades.length)t-=1/60;
+requestAnimationFrame(loop)}
+fetch('data.json').then(r=>r.json()).catch(()=>Array.from({length:53},()=>Array.from({length:7},()=>Math.random()*5|0))).then(d=>{data=d;start();loop()})
+</script>

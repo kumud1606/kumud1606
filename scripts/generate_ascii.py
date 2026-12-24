@@ -14,13 +14,14 @@ Steps:
 """
 
 import argparse
+from sea import dress
 from PIL import Image
 
 # Characters ordered from "darkest" to "lightest" ink density.
 RAMP = "@%#*+=-:. "
 
 # Terminal-green palette to match the info card / heatmap theme.
-FG = "#39ff88"
+FG = "#9fffe0"
 BG = "#0d1117"
 
 
@@ -79,7 +80,7 @@ def main():
     args = parser.parse_args()
 
     rows = image_to_ascii_rows(args.input, cols=args.cols)
-    svg = rows_to_svg(rows)
+    svg = dress(rows_to_svg(rows))
 
     with open(args.output, "w", encoding="utf-8") as f:
         f.write(svg)

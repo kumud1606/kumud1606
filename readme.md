@@ -15,7 +15,8 @@
 </p>
 
 <div align="center">
-  <img src="contrib-heatmap.svg" alt="Contribution heatmap — auto-refreshed daily" width="780"/>
+  <a href="https://kumud1606.github.io/kumud1606/"><img src="contrib-heatmap.svg" alt="Fish grazing on a reef grown from my contributions" width="780"/></a>
+  <p><a href="https://kumud1606.github.io/kumud1606/">🐠 Play the reef yourself</a></p>
 </div>
 
 ---
@@ -71,4 +72,4 @@ College events manager, JavaScript.
 </tr>
 </table>
 
-<p align="center"><sub>heatmap + info card regenerate automatically every day via GitHub Actions — see <code>.github/workflows/update.yml</code></sub></p>
+<p align="center"><sub>reef + info card regenerate automatically every day via GitHub Actions — see <code>.github/workflows/update.yml</code></sub></p>
