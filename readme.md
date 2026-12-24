@@ -15,6 +15,10 @@
 <img src="level-3.svg" alt="Skills: Python, C++, Java, JavaScript, SQL, React, Node.js, Flask, PyTorch, TensorFlow" width="100%"/>
 <a href="https://kumud1606.github.io/kumud1606/"><img src="contrib-heatmap.svg" alt="Pixel fish grazing on my contribution reef" width="100%"/></a>
 
-<a href="https://kumud1606.github.io/kumud1606/">🐠 Play the reef yourself</a>
+<a href="https://kumud1606.github.io/kumud1606/">
+  <img src="reef-run.svg" alt="Reef Run, a fish maze game. Click to play." width="100%"/>
+</a>
+
+<a href="https://kumud1606.github.io/kumud1606/"><b>🎮 Play Reef Run in real time</b></a>
 
 </div>
